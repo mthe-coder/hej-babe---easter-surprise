@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Easter Surprise 🐰</title>
+<style>
+    body {
+        margin: 0;
+        font-family: 'Comic Sans MS', cursive;
+        text-align: center;
+        background: linear-gradient(135deg, #ffd6e8, #cce7ff);
+        overflow: hidden;
+    }
+
+    h1, h2 {
+        color: #444;
+    }
+
+    .screen {
+        display: none;
+        padding-top: 100px;
+    }
+
+    .active {
+        display: block;
+    }
+
+    button {
+        padding: 12px 20px;
+        margin: 10px;
+        font-size: 18px;
+        border-radius: 20px;
+        border: none;
+        cursor: pointer;
+        background-color: white;
+    }
+
+    .eggs {
+        margin-top: 40px;
+    }
+
+    .egg {
+        display: inline-block;
+        font-size: 50px;
+        margin: 15px;
+        cursor: pointer;
+        transition: transform 0.3s;
+    }
+
+    .egg:hover {
+        transform: scale(1.2);
+    }
+
+    .message {
+        margin-top: 20px;
+        font-size: 20px;
+        color: #333;
+    }
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio autoplay loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-sunny.mp3" type="audio/mpeg">
+</audio>
+
+<!-- SCREEN 1 -->
+<div id="screen1" class="screen active">
+    <h1>Godmorgen my skat! 🐰🐇🐣🌷</h1>
+</div>
+
+<!-- SCREEN 2 -->
+<div id="screen2" class="screen">
+    <h2>are you still søvnig?</h2>
+    <button onclick="choose('ja')">ja ִֶָ🐣</button>
+    <button onclick="choose('nej')">nej 🐥</button>
+</div>
+
+<!-- SCREEN 3 -->
+<div id="screen3" class="screen">
+    <h2 id="introText"></h2>
+    <div class="eggs" id="eggsContainer"></div>
+    <div class="message" id="eggMessage"></div>
+</div>
+
+<script>
+    // TIMED TRANSITION
+    setTimeout(() => {
+        document.getElementById("screen1").classList.remove("active");
+        document.getElementById("screen2").classList.add("active");
+    }, 15000);
+
+    function choose(answer) {
+        document.getElementById("screen2").classList.remove("active");
+        document.getElementById("screen3").classList.add("active");
+
+        let intro = "";
+
+        if (answer === "nej") {
+            intro = "that's great. now we can open these eggs 🥚🥚🥚🥚🥚🥚";
+        } else {
+            intro = "awwww undskyld babe mand maybe opening these eggs can help wake you up 🥚🥚🥚🥚🥚🥚";
+        }
+
+        document.getElementById("introText").innerText = intro;
+
+        showEggs();
+    }
+
+    function showEggs() {
+        const messages = [
+            "Jeg elsker dig meget højt min skat! ૮꒰ ˶• ༝ •˶꒱ა ♡",
+            "du er meget smuk og du er virkelig smuk today! 💋",
+            "God Påske! ִֶָ𓂃 ࣪ ִֶָ🐇་༘࿐",
+            "please send me a selfie!🥺😘",
+            "du er min skat! 💎💎💎",
+            "you just make me meget happy everyday, babe ❤️"
+        ];
+
+        const container = document.getElementById("eggsContainer");
+
+        messages.forEach((msg, index) => {
+            setTimeout(() => {
+                const egg = document.createElement("div");
+                egg.classList.add("egg");
+                egg.innerText = "🥚";
+
+                egg.onclick = () => {
+                    document.getElementById("eggMessage").innerText = msg;
+                    egg.innerText = "🐣";
+                };
+
+                container.appendChild(egg);
+            }, index * 800);
+        });
+    }
+</script>
+
+</body>
+</html>
